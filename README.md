@@ -17,7 +17,7 @@ Deploys to Vercel as-is: import the repo, no settings needed.
 
 - `app/page.tsx`: the page, assembled from sections
 - `app/layout.tsx`: fonts (Fraunces + Hanken Grotesk via `next/font`) and metadata
-- `app/globals.css`: all styles and the colour palette (`--g0` to `--g5` at the top)
+- `app/globals.css`: all styles and the colour palette (`--g0` to `--g5`, `--teal` and `--dark` at the top)
 - `components/`: one file per section (`Hero`, `WhoWeAre`, `Journey`, `WhatWeCreate`, `Approach`, `Support`, `Footer`)
 - `components/useScrollProgress.ts`: the scroll-driven word reveal and film strip
 - `public/img/`: team portraits

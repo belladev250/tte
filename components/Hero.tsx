@@ -24,18 +24,20 @@ function Frames({ className }: { className: string }) {
 }
 
 export default function Hero() {
-  const sheetRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const sheet = sheetRef.current;
+    const sheet = stageRef.current;
     const hint = hintRef.current;
     if (!sheet || !hint) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const setRadius = () => {
-      const r = Math.round(Math.max(80, Math.min(190, sheet.clientWidth * 0.12)));
+      const w = sheet.clientWidth;
+      // Bigger lens on phones so it still reads as a lens.
+      const r = Math.round(Math.max(64, Math.min(190, w * (w < 640 ? 0.19 : 0.12))));
       sheet.style.setProperty("--r", `${r}px`);
     };
     const ro = new ResizeObserver(setRadius);
@@ -91,14 +93,16 @@ export default function Hero() {
     <header className="hero" id="top">
       <div
         className="sheet"
-        ref={sheetRef}
         aria-label="Portraits of the Through Their Eyes team, revealed in colour through a moving lens"
       >
-        <Frames className="duo" />
-        <Frames className="true" />
-        <div className="lens" aria-hidden="true"><b /></div>
-        <div className="shade" />
-        <span className="hint" ref={hintRef}>Move to look closer</span>
+        {/* The stage holds the photos and lens. On phones it becomes a mosaic with the text below it. */}
+        <div className="stage" ref={stageRef}>
+          <Frames className="duo" />
+          <Frames className="true" />
+          <div className="lens" aria-hidden="true"><b /></div>
+          <div className="shade" />
+          <span className="hint" ref={hintRef}>Move to look closer</span>
+        </div>
         <div className="copy">
           <h1>Through <em>Their</em> Eyes</h1>
           <p>
@@ -112,6 +116,7 @@ export default function Hero() {
         <span style={{ background: "var(--g1)" }} />
         <span style={{ background: "var(--g2)" }} />
         <span style={{ background: "var(--g3)" }} />
+        <span style={{ background: "var(--teal)" }} />
         <span style={{ background: "var(--g4)" }} />
       </div>
     </header>
