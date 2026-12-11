@@ -5,7 +5,7 @@
    COLOUR and TYPE: sand, sun, clay, teal and sea as flat stacked bands on warm paper; Fraunces (soft, optical serif) + Hanken Grotesk.
    LAYOUT: one big rounded proof sheet up top, a stack of sticky palette bands mid-page, a giant wordmark to close. */
 :root{color-scheme:light dark;--g0:#FBF5E6;--g1:#EAD9AC;--g2:#EDC42F;--g3:#E38355;--teal:#2BA093;--g4:#317086;--g5:#1E4A59;--dark:#173A47;
---bg:light-dark(#FBF5E6,#10252D);--ink:light-dark(#173A47,#F3EAD3);--soft:light-dark(#5B6B6A,#B9C3BE);--line:light-dark(#EAD9AC,#24434E);--card:light-dark(#fff,#16313B)}
+--bg:light-dark(#EFE8D7,#10252D);--ink:light-dark(#173A47,#F3EAD3);--soft:light-dark(#5B6B6A,#B9C3BE);--line:light-dark(#EAD9AC,#24434E);--card:light-dark(#F7F1E3,#16313B)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -32,9 +32,10 @@ a{color:inherit}
 .hero{padding:8px max(2vw,10px) 0}
 .sheet{position:relative;border-radius:clamp(22px,3vw,40px);overflow:hidden;background:var(--g5);height:min(88vh,860px);min-height:560px;isolation:isolate}
 .stage{position:absolute;inset:0;isolation:isolate;cursor:none;touch-action:pan-y}
-.frames{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px}
-.frames img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;border-radius:clamp(14px,2vw,28px);display:block}
-.duo img{filter:grayscale(1) contrast(1.1) brightness(1.02)}
+.frames{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0}
+.frames img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;border-radius:0;display:block}
+.duo img{filter:grayscale(1) contrast(1.05) brightness(.86)}
+.true img{filter:brightness(.92)}
 .true{clip-path:circle(var(--r,150px) at var(--x,50%) var(--y,45%));z-index:3}
 .lens{position:absolute;z-index:4;left:var(--x,50%);top:var(--y,45%);width:calc(var(--r,150px)*2);height:calc(var(--r,150px)*2);translate:-50% -50%;border-radius:50%;border:1.5px solid rgba(251,245,230,.9);box-shadow:0 0 0 1px rgba(16,38,47,.25),0 20px 60px rgba(0,0,0,.25);pointer-events:none}
 .lens::before,.lens::after{content:"";position:absolute;left:50%;top:50%;background:rgba(251,245,230,.85);translate:-50% -50%}
@@ -54,8 +55,8 @@ a{color:inherit}
 @media(max-width:640px){
 .sheet{height:auto;min-height:0;display:flex;flex-direction:column}
 .stage{position:relative;inset:auto;aspect-ratio:4/5}
-.frames{gap:5px;padding:5px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-template-areas:"a a b" "a a c" "d e e"}
-.frames img,.frames img:nth-child(n+4){display:block;border-radius:16px}
+.frames{gap:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-template-areas:"a a b" "a a c" "d e e"}
+.frames img,.frames img:nth-child(n+4){display:block;border-radius:0}
 .frames img:nth-child(1){grid-area:a;object-position:50% 22%}.frames img:nth-child(2){grid-area:b}.frames img:nth-child(3){grid-area:c}.frames img:nth-child(4){grid-area:d}
 .frames img:nth-child(2),.frames img:nth-child(3),.frames img:nth-child(4){object-position:50% 14%}.frames img:nth-child(5){grid-area:e;object-position:50% 20%}
 .shade{display:none}
@@ -107,7 +108,7 @@ a{color:inherit}
 .stack p{margin:0;font-size:16px;max-width:34ch;justify-self:end}
 .stack .k{position:absolute;top:clamp(20px,3vw,32px);left:clamp(22px,3.5vw,44px);width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
 .stack .k::after{content:"";position:absolute;inset:7px;border-radius:50%;background:currentColor}
-.c0{background:#fff;color:var(--ink);border:1px solid var(--line)}:root[data-theme=dark] .c0{background:var(--g0);color:var(--dark)}
+.c0{background:var(--card);color:var(--ink);border:1px solid var(--line)}:root[data-theme=dark] .c0{background:var(--g0);color:var(--dark)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c0{background:var(--g0);color:var(--dark)}}
 .c1{background:var(--g1);color:var(--dark)}.c2{background:var(--g2);color:var(--dark)}.c3{background:var(--g3);color:var(--dark)}.c4{background:var(--teal);color:var(--dark)}.c5{background:var(--g4);color:var(--g0)}
 @media(max-width:700px){.stack li{grid-template-columns:1fr;padding-top:80px}.stack p{justify-self:start}}
